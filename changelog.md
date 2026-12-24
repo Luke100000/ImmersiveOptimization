@@ -1,6 +1,6 @@
 # 0.3.1
 
-* Fixed a incompatibility with Moonrise
+* Fixed an incompatibility with Moonrise
 
 # 0.3.0
 
