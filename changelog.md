@@ -1,3 +1,7 @@
+# 0.3.1
+
+* Fixed a incompatibility with Moonrise
+
 # 0.3.0
 
 * Added block entity rules (`blockEntities` config, `/io config blacklistBlockEntity`)
