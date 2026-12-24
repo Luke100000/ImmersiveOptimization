@@ -19,14 +19,16 @@ public class NeoForgeForcedChunkLookup implements CommonClass.ForcedChunkLookup 
             return chunks;
         }
 
-        chunks.addAll(((TicketStorageAccessor) data).immersiveOptimization$getChunksWithTicketThat(ticket -> {
+        ((TicketStorageAccessor) data).immersiveOptimization$forEachTicket((pos, ticket) -> {
             TicketType type = ticket.getType();
-            return ticket.getTicketLevel() == ChunkMap.FORCED_TICKET_LEVEL
-                   && (type == NeoForgeMod.BLOCK_TICKET.value()
-                       || type == NeoForgeMod.BLOCK_WITH_NATURAL_SPAWNING_TICKET.value()
-                       || type == NeoForgeMod.ENTITY_TICKET.value()
-                       || type == NeoForgeMod.ENTITY_WITH_NATURAL_SPAWNING_TICKET.value());
-        }));
+            if (ticket.getTicketLevel() == ChunkMap.FORCED_TICKET_LEVEL
+                && (type == NeoForgeMod.BLOCK_TICKET.value()
+                    || type == NeoForgeMod.BLOCK_WITH_NATURAL_SPAWNING_TICKET.value()
+                    || type == NeoForgeMod.ENTITY_TICKET.value()
+                    || type == NeoForgeMod.ENTITY_WITH_NATURAL_SPAWNING_TICKET.value())) {
+                chunks.add(pos.toLong());
+            }
+        });
         return chunks;
     }
 }
