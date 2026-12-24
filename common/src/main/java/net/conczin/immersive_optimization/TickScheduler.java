@@ -59,13 +59,14 @@ public class TickScheduler {
         public void run() {
             while (server.isRunning()) {
                 try {
+                    // Sleep first, so a repeatedly failing level can't cause a busy loop
+                    //noinspection BusyWait
+                    Thread.sleep(THREAD_SLEEP);
+
                     // Tick levels
                     for (ServerLevel level : scheduler.knownLevels.values()) {
                         scheduler.tickLevel(level);
                     }
-
-                    //noinspection BusyWait
-                    Thread.sleep(THREAD_SLEEP);
                 } catch (ConcurrentModificationException | ArrayIndexOutOfBoundsException e) {
                     // Ignore
                 } catch (Exception e) {
@@ -198,8 +199,10 @@ public class TickScheduler {
 
         // Update entity priorities (distributed over n ticks)
         Int2IntOpenHashMap newPriorities = new Int2IntOpenHashMap();
-        Int2ObjectMap<Entity> entities = ((EntityTickListAccessor) ((ServerLevelAccessor) level).getEntityTickList()).getActive();
-        entities.values().forEach(entity -> {
+        Int2ObjectMap<Entity> active = ((EntityTickListAccessor) ((ServerLevelAccessor) level).getEntityTickList()).getActive();
+        // Moonrise replaces the active map with null, but its getAllEntities() returns a thread-safe snapshot
+        Iterable<Entity> entities = active == null ? level.getAllEntities() : active.values();
+        entities.forEach(entity -> {
             if (entity != null) {
                 int priority = getPriority(data, level, entity);
                 if (priority > 1) {
