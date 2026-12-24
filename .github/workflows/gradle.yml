@@ -38,7 +38,7 @@ jobs:
           separator: "+"
           msg: ${{steps.tag.outputs.tag}}
       - name: "Upload Fabric"
-        uses: Kir-Antipov/mc-publish@v3.3.0
+        uses: Kira-NT/mc-publish@v3.3.1
         if: ${{ success() && startsWith(github.ref, 'refs/tags/') }}
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
@@ -52,6 +52,7 @@ jobs:
           files: "fabric/build/libs/immersive_optimization-fabric-${{steps.split.outputs._1}}-${{steps.split.outputs._0}}.jar"
           loaders: |
             fabric
+          environment: client | server
           game-versions: |
             ${{steps.split.outputs._1}}
           java: |
@@ -61,7 +62,7 @@ jobs:
 
           fail-mode: skip
       - name: "Upload Forge"
-        uses: Kir-Antipov/mc-publish@v3.3.0
+        uses: Kira-NT/mc-publish@v3.3.1
         if: ${{ success() && startsWith(github.ref, 'refs/tags/') }}
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
@@ -75,6 +76,7 @@ jobs:
           files: "forge/build/libs/immersive_optimization-forge-${{steps.split.outputs._1}}-${{steps.split.outputs._0}}.jar"
           loaders: |
             forge
+          environment: client | server
           game-versions: |
             ${{steps.split.outputs._1}}
           java: |
@@ -82,7 +84,7 @@ jobs:
 
           fail-mode: skip
       - name: "Upload NeoForge"
-        uses: Kir-Antipov/mc-publish@v3.3.0
+        uses: Kira-NT/mc-publish@v3.3.1
         if: ${{ success() && startsWith(github.ref, 'refs/tags/') }}
         with:
           modrinth-id: ${{ env.MODRINTH_ID }}
@@ -96,6 +98,7 @@ jobs:
           files: "neoforge/build/libs/immersive_optimization-neoforge-${{steps.split.outputs._1}}-${{steps.split.outputs._0}}.jar"
           loaders: |
             neoforge
+          environment: client | server
           game-versions: |
             ${{steps.split.outputs._1}}
           java: |
